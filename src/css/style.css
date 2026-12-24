@@ -1,0 +1,169 @@
+*
+{
+	box-sizing: border-box;
+}
+
+:root
+{
+	--accent-background-1: #1F3FFF;
+	--accent-foreground-1: #FFFFFF;
+	--accent-background-2: #3F7FFF;
+	--accent-foreground-2: #FFFFF3;
+	--accent-background-3: #FFBF3F;
+	--accent-foreground-3: #14100D;
+	--accent-background-4: #8AFF67;
+	--accent-foreground-4: #203F1F;
+}
+
+html
+{
+	background: var(--accent-background-1);
+	color: var(--accent-foreground-1);
+	font: 16pt sans-serif;
+}
+
+html
+{
+	font: 16pt url("resrc/fonts/Datatype/fixed/Datatype-Regular.ttf");
+}
+
+p
+{
+	margin: 0.3cm;
+	padding: 0cm;
+}
+
+p:not(.dropcap)
+{
+	text-indent: 0.8cm;
+}
+
+p.dropcap
+{
+	text-indent: 0cm;
+}
+
+p.dropcap::first-letter
+{
+	initial-letter: 3;
+	color: var(--accent-foreground-2);
+	text-shadow: 2px 2px 0.01px #000000BF;
+	margin-right: 0.4cm;
+	font-weight: bolder;
+}
+
+:heading
+{
+	font-size: 30pt;
+	color: inherit;
+	font-style: none;
+	text-decoration: none;
+	font-weight: bolder;
+	padding: 0cm;
+	margin: 0.3cm 0.4cm;
+}
+
+h1
+{
+	font-size: 30pt;
+	text-decoration: none;
+}
+
+h2
+{
+	font-size: 26pt;
+	font-weight: bold;
+	color: var(--accent-foreground-2);
+}
+
+h3
+{
+	font-size: 20pt;
+	font-weight: bolder;
+	font-style: italic;
+	text-align: center;
+}
+
+h4
+{
+	font-size: 17pt;
+}
+
+a
+{
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover
+{
+	color: var(--accent-foreground-2);
+	text-decoration: solid underline;
+}
+
+details
+{
+	padding: 0.4cm;
+	margin: 0.2cm;
+	background: var(--accent-background-3);
+	color: var(--accent-foreground-3);
+	border: 2px solid var(--accent-foreground-3);
+	box-shadow: inset -0.2cm -0.2cm 0.4cm #0000007F, inset 0.1cm 0.1cm 0.3cm #FFFFFF7F;
+	border-radius: 0.38cm;
+}
+
+details > summary
+{
+	list-style: none;
+	font-size: 14pt;
+}
+
+details > img:nth-child(1 of img)
+{
+	margin-bottom: 0.3cm;
+	outline: 3pt solid var(--accent-foreground-4);
+}
+
+details img
+{
+	border-radius: 0.2cm;
+}
+
+details:open::details-content
+{
+	background: var(--accent-background-1);
+	color: var(--accent-foreground-1);
+	border: 1px inset var(--accent-background-4);
+	padding: 0.4cm;
+	border-radius: 0.4cm;
+}
+
+section.feed
+{
+	align-self: center;
+	align-self: middle;
+	display: flex;
+	flex-flow: column;
+	gap: 0.3cm;
+	padding: 0.3cm;
+	margin: 0.14cm 0.3cm;
+	max-width: 200px;
+	background: var(--accent-background-3);
+	color: var(--accent-foreground-3);
+	border: 2px solid var(--accent-foreground-3);
+	border-radius: 0.3cm;
+}
+
+section.feed article
+{
+	padding: 0.2cm;
+	background: var(--accent-background-2);
+	color: var(--accent-foreground-2);
+	border: 2px solid var(--accent-foreground-2);
+	border-radius: 0.18cm;
+}
+
+img
+{
+	object-fit: cover;
+}
