@@ -1,0 +1,15 @@
+<!--
+
+    This file contains users that are added to the blacklist due to various reasons,
+    including but not limited to: controversial activity, safety concerns, violations
+    under SECURITY.md, etc.
+
+    YThird party applications are encouraged to use this to block users who are
+    believed to be a security risk.
+
+-->
+
+<user id="realRubenSim" x="realRubenSim">
+    Ruben Sim faced backlash for his push towards child safety measures due to Roblox's 
+    child predator allegations.
+</user>
