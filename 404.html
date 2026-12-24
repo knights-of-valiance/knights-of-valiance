@@ -1,19 +1,75 @@
 <html>
 	<head>
-		<title>Knights of Valiance</title>
+		<title>404</title>
 		<link rel="icon" href="resrc/misc/icons/00.ico">
 		<link rel="stylesheet" href="src/css/style.css">
 		<script src="src/javascript/classes.js"></script>
+		<style>
+			:root
+			{
+				--panel-text-size: 12pt;
+				--panel-padding: 0.2cm;
+				--panel-width: 140px;
+				--header-text-size: 14pt;
+				--header-padding: 0.2cm;
+				--panel-total-size: calc((var(--panel-padding))+(var(--panel-width)));
+				--header-size: calc((var(--header-text-size)) + (var(--header-padding)) + (var(--header-padding)) + (4px));
+			}
+			#main-header
+			{
+				position: absolute;
+				left: 0%;
+				top: 0%;
+				width: 100%;
+				height: var(--header-size);
+				overflow: auto;
+			}
+			#main
+			{
+				position: absolute;
+				left: 0%;
+				top: var(--header-size);
+				width: 100%;
+				height: calc((100%) - (var(--header-size)) - (var(--header-size)));
+				overflow: auto;
+				padding: 0.42cm;
+			}
+			#main-footer
+			{
+				position: absolute;
+				left: 0%;
+				top: calc((100%) - (var(--header-size)));
+				width: 100%;
+				height: var(--header-size);
+				overflow: auto;
+			}
+			
+			#main-header,#main-footer
+			{
+				padding: var(--header-padding);
+			}
+
+		</style>
 	</head>
 	<body>
-		<h1>404 Not Found</h1>
-        <main>
-            <p>
-                Something about this does not feel right. Not to worry, though. 
-                This could be a server issue, or you may have navigated to the 
-                wrong link. Check the address bar and make sure that there is no 
-                typo for this page.
-            </p>
-        </main>
+		<header id="main-header">
+			<!-- For a 404 message, this page should not display any links.-->>
+		</header>
+		<main id="main">
+			<h1>Oops!</h1>
+			<p>
+				This page could not be found. This happens when you navigate to a URL 
+				for a page that no longer exists.
+			</p>
+			<p>
+				Contact <a href="https://x.com/blueflufftail">@blueflufftail</a> on X if 
+				you think this could be a bug.
+			</p>
+		</main>
+		<footer id="main-footer">
+			<small>
+				Version 1.0 (0000x)
+			</small>
+		</footer>
 	</body>
 </html>
