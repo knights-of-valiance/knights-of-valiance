@@ -2,15 +2,11 @@
 	<head>
 		<title>404</title>
 		<link rel="icon" href="resrc/misc/icons/00.ico">
-		<link rel="stylesheet" href="src/css/style.css">
-		<script src="src/javascript/classes.js"></script>
 		<style>
 			*
 			{
 				box-sizing: border-box;
 			}
-
-			
 
 			:root
 			{
@@ -183,62 +179,13 @@
 			{
 				object-fit: cover;
 			}
-			
-			#main-header
-			{
-				position: absolute;
-				left: 0%;
-				top: 0%;
-				width: 100%;
-				height: var(--header-size);
-				overflow: auto;
-			}
-			#main
-			{
-				position: absolute;
-				left: 0%;
-				top: var(--header-size);
-				width: 100%;
-				height: calc((100%) - (var(--header-size)) - (var(--header-size)));
-				overflow: auto;
-				padding: 0.42cm;
-			}
-			#main-footer
-			{
-				position: absolute;
-				left: 0%;
-				top: calc((100%) - (var(--header-size)));
-				width: 100%;
-				height: var(--header-size);
-				overflow: auto;
-			}
-			
-			#main-header,#main-footer
-			{
-				padding: var(--header-padding);
-			}
 
 		</style>
 	</head>
 	<body>
-		<header id="main-header">
-			<!-- For a 404 message, this page should not display any links.-->>
-		</header>
-		<main id="main">
-			<h1>Oops!</h1>
-			<p>
-				This page could not be found. This happens when you navigate to a URL 
-				for a page that no longer exists.
-			</p>
-			<p>
-				Contact <a href="https://x.com/blueflufftail">@blueflufftail</a> on X if 
-				you think this could be a bug.
-			</p>
-		</main>
-		<footer id="main-footer">
-			<small>
-				Version 1.0 (0000x)
-			</small>
-		</footer>
+		<h1>Uh oh. Looks like you messed up.</h1>>
+		<p>
+			The link to this page does not exist. Try again later.
+		</p>
 	</body>
 </html>
