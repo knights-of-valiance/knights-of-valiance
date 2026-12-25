@@ -482,204 +482,75 @@
 			}
 		}
 	};
+	
 	/*
-		A Game is a special StorageUnit that contains the base
-		structure of data.
+		The basic unit of gaming. This is where player formation is stored.
 	*/
 	Game = class extends StorageUnit
 	{
-		
-		// A selection of 2 characters.
+		// The difficulty level of the game
+		static Difficulty = Object.freeze({
+			
+			// Easy difficulty. Player can save, and restores from the previous
+			// warp location.
+			EASY: 0,
+
+			// Modest and balanced difficulty. Player will respawn from the most recenlty
+			// visited Inn, and is limited to saving progress within an Inn check-in.
+			MEDIUM: 1,
+
+			// Great for expert gamers. The player may respawn only within the first
+			// known location of the current chapter, and can only save progress
+			// when prompted at the end of each chapter.
+			HARD: 2
+
+		})
+
+		// Character selection. See the "characters" directory.
 		static CharacterID = Object.freeze({
+
+			FLUFFTAIL: 0,
+			TY: 1
 			
-			/*
-				Ty - Codex Technician
-				
-				Versed in technology, iteration, and social literature,
-				Ty's goal towards bringing the interworlds together,
-				and has the ability to identify weaknesses.
-			*/
-			TY: 0,
-			
-			/*
-				Fluffy - Blue Hopper
-				
-				Capable of bouncing up high, locking onto his enemies,
-				and attracting new friends, Fluffy has a persona that
-				puts some of his foes in a daze, making them forget
-				about attacking.
-			*/
-			FLUFFY: 1
-			
-		});
-		
-		// The currency type to use when purchasing or selling.
-		static CurrencyType = Object.freeze({
-			
-			// This currency exchange is generally reserved for
-			// purchasing common items. It can be earned by playing
-			// the game.
-			COINS: 0,
-			
-			// Diamonds are usually only earned through giveaways,
-			// events, or as a reward for completing quests.
-			DIAMONDS: 1,
-			
-			// Earned whenever a new level is gained.
-			JAVA_POINTS: 2
-			
-		});
-		
-		// An identifier to an upgradable stat.
-		static StatID = Object.freeze({
+		})
+
+		// Stat condition to display
+		static StatCondition = Object.freeze({
+
 			HEALTH: 0,
 			MANA: 1,
-			STAMINA: 2,
-			SPEED: 3,
-			CHARISMA: 4,
-			LUCK: 5,
+			LUCK: 2,
+			AGILITY: 3,
+			STAMINA: 4,
+			CHARISMA: 5,
 			INTELLIGENCE: 6,
 			STRENGTH: 7
-		});
-		
-		// A condition that affects the player
-		static StatusAilment = Object.freeze({
-			
-			// Inflicted when the player's HEALTH is zero. It can
-			// only be removed if the player has obtained a
-			// Lightning Revive.
-			DECAPITATED: 0,
-			
-			// Inflicted when the player is attacked by a poisonous
-			// enemy. Player takes more damage for every turn.
-			// This effect can be removed using an Antidote.
-			POISONED: 1,
-			
-			// Inflicted when the player is exposed to extreme heat
-			// or a fire attack. Player takes more damage for every
-			// turn. This effect can be removed using an Ice Pack.
-			BURNING: 2,
-			
-			// Inflicted when the player is blinded. Player may
-			// miss every attack, and can not see beyond 2 tiles.
-			BLINDED: 3,
-			
-			// Inflicted when the player is exposed to lightning
-			// and is not wearing a lightning-resistant wearable.
-			// A lightning rod also nullifies this effect.
-			// Player may be unable to attack in this state.
-			PARALYZED: 4,
-			
-			// Causes the player to attack oneself, an ally, or
-			// avoid attacking altogether.
-			DAZED: 5,
-			
-			// Causes the character to attack without the player's
-			// input, with the attack power dealing 10% more damage.
-			// This effect prevents the use of items.
-			RAGE: 6,
-			
-			// This effect causes the player to enter DECAPITATED state
-			// after a given number of turns. A counter is displayed
-			// on top of the character's sprite image to indicate
-			// the number of turns remaining. This effect cancels
-			// if the player manages to defeat enemies during battle.
-			CURSED: 7
-		});
-		
-		// The engine model that the save data is stored from. Different
-		// engines support different features.
-		static EngineModel = Object.freeze({
-			
-			GODOT: 0,
-			HTML5: 1,
-			WINDOWS: 2,
-			DOS: 3,
-			LUA: 4
-			
-		});
-		
-		// A value corresponding to the color palette of a vintage
-		// MS-DOS operating system's foreground color palette.
-		static ColorPalette = Object.freeze({
-			BLACK: 0,
-			DARK_BLUE: 1,
-			GREEN: 2,
-			OCEAN_BLUE: 3,
-			DARK_RED: 4,
-			PURPLE: 5,
-			ORANGE: 6,
-			SILVER: 7,
-			GRAY: 8,
-			BLUE: 9,
-			LIME: 10,
-			CYAN: 11,
-			RED: 12,
-			MAGENTA: 13,
-			YELLOW: 14,
-			WHITE: 15
-		});
-		
-		static DifficultyLevel = Object.freeze({
-			
-			// Easiest difficulty. Players can save wherever they
-			// wish, whenever they like, can upgrade stats upon
-			// save data creation, and will respawn from the
-			// most recent Full Signal instead of the last
-			// checked-in Inn.
-			EASY: 0,
-			
-			// Modest difficulty. Players are limited to saving
-			// during Inn check-ins, and respawn in the most recent
-			// Inn check-in.
-			MEDIUM: 1,
-			
-			// Best for expert gamers. Players can not save on certain
-			// check-ins, and will only respawn where they have last
-			// saved their data. In addition, every time a player dies,
-			// all items are removed, and stat upgrades are reset.
-			HARD: 2
-			
-		});
-		
-		constructor(metadata)
+
+		})
+
+		// Constructor
+		constructor()
 		{
 			super();
-			
-			// Initialize stats
-			for (var i=0; i<8; i++)
-			{
-				this.setStat(i, 10);
-			}
-			
-			if (typeof(metadata) != "object") metadata = {};
-			var character = metadata.characterSelection;
-			var difficulty = metadata.difficulty;
-			
-			this.characterSelection = character;
-			var addr = StorageUnit.makePointer(4, 0);
-			this.putWord(addr, difficulty);
 		}
 		
+		// Word values for different data types (compressed into bits)
 		get generalWord()
 		{
 			return this.getWord(0n);
 		}
-		
 		set generalWord(v)
 		{
 			this.putWord(0n, v);
 		}
-		
 		get audioWord()
 		{
 			return this.getWord(2n);
 		}
 		set audioWord(v)
 		{
-			this.putWord(2n);
+			this.putWord(2n, v);
 		}
-		
 		get videoWord()
 		{
 			return this.getWord(4n);
@@ -688,7 +559,6 @@
 		{
 			this.putWord(4n, v);
 		}
-		
 		get inputWord()
 		{
 			return this.getWord(6n);
@@ -697,73 +567,43 @@
 		{
 			this.putWord(6n, v);
 		}
-		
-		// Returns a randomized Crypto RSA value that identifies
-		// the save file. This uses crypto.subtle to generate the
-		// key necessary for encryption. In an online context,
-		// the Game may need to encrypt the save data when sending
-		// it as a file upload.
-		get rsa()
+
+		getStatValue(character, stat)
 		{
-			var wg = this.getByte(8n);
-			var buffer = null;
-			if ((wg & 0x1) == 0)
-				buffer = this.getSlice(8n, 32);
-			else
-			{
-				// Generate a new rsa, to be used later.
-				var array = new Uint8Array(32);
-				crypto.getRandomValues(array);
-				buffer = array.buffer;
-				this.putSlice(8n, buffer);
-			}
-			return buffer;
+			if (typeof(character) != "number")
+				return 0;
+			if (typeof(stat) != "number")
+				return 0;
+			if (!Number.isInt(character))
+				return 0;
+			if (!Number.isInt(stat))
+				return 0;
+			if (character < 0 || character >= 2)
+				return 0;
+			if (stat < 0 || stat >= 8)
+				return 0;
+			var addr = mk_fp(0x10, character*8+stat*2);
+			return this.getWord(addr)
 		}
-		
-		// This value is specified upon construction.
-		get characterSelection()
+
+		setStatValue(character, stat, value)
 		{
-			var gw = this.generalWord;
-			var p = (gw & 0x1);
-			if (p == 0)
-				return Game.CharacterID.TY;
-			return Game.CharacterID.FLUFFY;
-		}
-		set characterSelection(v)
-		{
-			var gw = this.generalWord;
-			if (v == Game.CharacterID.TY)
-			{
-				gw &= ~0x1;
-			}
-			else if (v == Game.CharacterID.FLUFFY)
-			{
-				gw |= 0x1;
-			}
-			this.generalWord = gw;
-		}
-		
-		// Reads the stat value from memory.
-		getStat(id)
-		{
-			if (typeof(id) != "number") return 0;
-			if (Number.isNaN(id)) return 0;
-			if (id < 0 || id >= 8) return 0;
-			var offset = BigInt(id) * 2n + 40n;
-			return this.getWord(offset);
-		}
-		
-		// Writes the stat value into the game's memory.
-		setStat(id, v)
-		{
-			if (typeof(id) != "number") return;
-			if (Number.isNaN(id)) return;
-			if (id < 0 || id >= 8) return;
-			if (typeof(v) != "number") return;
-			if (Number.isNaN(v)) return;
-			v = Math.floor(v) & 0xFFFF;
-			var offset = BigInt(id) * 2n + 40n;
-			this.putWord(offset, v);
+			if (typeof(character) != "number")
+				return;
+			if (typeof(stat) != "number")
+				return;
+			if (typeof(value) != "number")
+				return;
+			if (!Number.isInt(character))
+				return;
+			if (!Number.isInt(stat))
+				return;
+			if (character < 0 || character >= 2)
+				return;
+			if (stat < 0 || stat >= 8)
+				return;
+			var addr = mk_fp(0x10, character*8+stat*2);
+			this.putWord(addr, value);
 		}
 	};
 })();
