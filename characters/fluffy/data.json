@@ -1,0 +1,19 @@
+{
+    "details": {
+        "name": "Flufftail",
+        "class": "blue_knight"
+    },
+    "x": {
+        "profile": "https://x.com/blueflufftail",
+        "tag": "blueflufftail"
+    },
+    "skills": {
+        "programming": 0,
+        "literature": 3,
+        "charisma": 2,
+        "artwork": 2,
+        "cooking": 1,
+        "gaming": 3,
+        "communications": 4
+    }
+}
