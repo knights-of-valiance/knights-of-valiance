@@ -482,6 +482,161 @@
 			}
 		}
 	};
+
+	/*
+		A collection of color values
+	*/
+	var color_value_array = [
+		"#000000",
+		"#00007F",
+		"#007F00",
+		"#007F7F",
+		"#7F0000",
+		"#7F007F",
+		"#7F7F00",
+		"#BFBFBF",
+		"#3F3F3F",
+		"#0000FF",
+		"#00FF00",
+		"#00FFFF",
+		"#FF0000",
+		"#FF00FF",
+		"#FFFF00",
+		"#FFFFFF"
+	];
+	var color_idents = [
+		"black",
+		"darkblue",
+		"green",
+		"oceanblue",
+		"darkred",
+		"purple",
+		"orange",
+		"silver",
+		"gray",
+		"blue",
+		"lime",
+		"cyan",
+		"red",
+		"magenta",
+		"yellow",
+		"white"
+	];
+	var color_names = [
+		"Black",
+		"Dark Blue",
+		"Green",
+		"Oean Blue",
+		"Dark Red",
+		"Purple",
+		"Orange",
+		"Silver",
+		"Gray",
+		"Blue",
+		"Lime",
+		"Cyan",
+		"Red",
+		"Magenta",
+		"Yellow",
+		"White"
+	];
+
+	/*
+		The base service object for displaying colors
+	*/
+	ColorService = Object.freeze({
+
+		// Color constants
+		BLACK: 0,
+		DArk_BLUE: 1,
+		GREEN: 2,
+		OCEAN_BLUE: 3,
+		DARK_RED: 4,
+		PURPLE: 5,
+		ORANGE: 6,
+		SILVER: 7,
+		GRAY: 8,
+		BLUE: 9,
+		LIME: 10,
+		CYAN: 11,
+		RED: 12,
+		MAGENTA: 13,
+		YELLOW: 14,
+		WHITE: 15,
+
+		// Obtain the color components given an index
+		getColor(id)
+		{
+			if (Number.isInt(id))
+				return [0, 0, 0];
+			id = id & 0xF;
+			var va = color_value_array[id];
+			if (va.slice(0, 1) != "#")
+				return [0, 0, 0];
+			if (va.length() != 7)
+				return [0, 0, 0];
+			var r = va.slice(1, 3);
+			var g = va.slice(3, 5);
+			var b = va.slice(5, 7);
+			r = Number.parseInt(r, 16);
+			g = Number.parseInt(g, 16);
+			b = Number.parseInt(b, 16);
+			if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b))
+				return [0, 0, 0];
+
+			return [r/255, g/255, b/255];
+		},
+
+		// Obtain the identifier of a given color
+		getColorIdentifier(id)
+		{
+			if (Number.isInt(id))
+				return [0, 0, 0];
+			id = id & 0xF;
+			return color_idents[id];
+		},
+
+		// Obtain the name of a color given its ID
+		getColorName(id)
+		{
+			if (Number.isInt(id))
+				return [0, 0, 0];
+			id = id & 0xF;
+			return color_names[id];
+		},
+
+		// Find the nearest Color ID
+		nearestColor(r, g, b)
+		{
+			if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b))
+				return NaN;
+			var vmin = 1;
+			var vmax = 0;
+			var imin = NaN;
+			var imax = NaN;
+			var v = (r + g + b) / 3;
+			
+			// Iterate through each entry, to determine which index is closer
+			for (var id=0; id<16; id++)
+			{
+				var [rv, gv, bv] = ColorService.getColor(id);
+				var iv = (rv + gv + bv) / 3;
+				if (iv < vmin && iv >= v)
+				{
+					vmin = iv;
+					imin = id;
+				}
+				if (iv >= vmax && iv < v)
+				{
+					vmax = iv;
+					imax = id;
+				}
+			}
+
+			if (Number.isNaN(imax)) return imin;
+			return imax;
+		}
+	});
 	
 	/*
 		The basic unit of gaming. This is where player formation is stored.
@@ -532,6 +687,15 @@
 		constructor()
 		{
 			super();
+
+			// Initial stat values
+			for (var i=0; i<2; i++)
+			{
+				for (var j=0; j<8; j++)
+				{
+					this.setStatValue(i, j, 10);
+				}
+			}
 		}
 		
 		// Word values for different data types (compressed into bits)
@@ -602,8 +766,100 @@
 				return;
 			if (stat < 0 || stat >= 8)
 				return;
-			var addr = mk_fp(0x10, character*8+stat*2);
+			var addr = StorageUnit.makePointer(0x10, character*8+stat*2);
 			this.putWord(addr, value);
 		}
+
+		// An integer value that defines the difficulty
+		get difficulty()
+		{
+			var gw = this.generalWord;
+			return (gw & 0x3)
+		}
+		set difficulty(v)
+		{
+			if (!Number.isInt(v)) return;
+			v = v & 0x3;
+			if (v >= 3) return;
+			var gw = this.generalWord;
+			var wm = gw & (~0x3);
+			gw = wb | v;
+			this.generalWord = gw;
+		}
+
+		// Selected character from the previous action
+		get selectedCharacter()
+		{
+			var gw = this.generalWord;
+			gw = gw >> 2;
+			return (gw & 0x1);
+		}
+		set selectedCharacter(v)
+		{
+			if (!Number.isInt(v)) return;
+			v &= 0x1;
+			var gw = this.generalWord;
+			var wv = v << 2;
+			var hw = gw & ~(0x1 << 2);
+			this.generalWord = hw | wv;
+		}
+
+		// The state of the game's save data. Set if the game is being saved.
+		// This is implemented so that the player can be presented with a
+		// message if the engine crashes.
+		get recoveryState()
+		{
+			return (this.generalWord & 0x10) != 0;
+		}
+		set recoveryState(v)
+		{
+			if (v)
+				this.generalWord |= 0x10;
+			else
+				this.generalWord &= 0x10;
+		}
+
+		// Last known player world identifier
+		get worldId()
+		{
+			var addr = StorageUnit.makePointer(0x22, 0);
+			return this.getString(addr, 0x40);
+		}
+		set worldId(s)
+		{
+			var addr = StorageUnit.makePointer(0x22, 0);
+			this.putString(addr, 0x40);
+		}
+
+		// Last known X coordinate
+		get worldX()
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x40);
+			return this.getWord(addr);
+		}
+		set worldX(v)
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x40);
+			this.putWord(addr, v);
+		}
+
+		// Last known Y coordinate
+		get worldY()
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x42);
+			return this.getWord(addr);
+		}
+		set worldY(v)
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x42);
+			this.putWord(addr, v);
+		}
 	};
+
+	setInterval(()=>{
+		Array.from(object_internals.values()).forEach((v)=>{
+			if ("refresh" in v)
+				v.refresh();
+		});
+	}, 100);
 })();

@@ -1,5 +1,5 @@
 # Knights of Valiance
-Since the beginning of time, the world lived in peace -- free of any monstrocity and evil that lived across the lands for several years -- that is, until one day, an atrocity has erupted, bringing amok chaos and war, corrupting the very world that was once held together in harmony. One day, a team of heroes, summoned to stop the wrath, faces a great challenge ahead.
+Long ago, since the beginning of time recorded in history, the world was peaceful, living in harmony, for several years. One day, an atrocity broke out for the first time in decades, and overcome by the evils of corruption. The people fought wars to protect their freedoms, facing challenges up ahead. Each world was protected by the 7 Legendary Prisms -- one left in the island, near the center of the guardian world, three hidden within the Medieval Realm, and three from the Prism Realm. One has been located thus far, by two heroes. One bears the abilities of communications, magic, and power. One bears the charisma that overcomes his enemies,  making them forget about attacking, and enough speed to ambush his  opponents quickly.
 
 ![Cover image](resrc/media/images/logo_cover.png)
 

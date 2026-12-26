@@ -22,11 +22,6 @@ html
 	font: 16pt sans-serif;
 }
 
-html
-{
-	font: 16pt url("resrc/fonts/Datatype/fixed/Datatype-Regular.ttf");
-}
-
 p
 {
 	margin: 0.3cm;
@@ -167,3 +162,28 @@ img
 {
 	object-fit: cover;
 }
+
+ button
+ {
+	background: #BFBFBF;
+	color: #000000;
+	border: 1px outset #7F7F7F;
+	outline: none;
+	font: 8px sans-serif;
+	text-align: left;
+	padding: 8px;
+	margin: 0.05cm;
+ }
+
+ button:focus
+ {
+	outline: 1px dotted #000000;
+	outline-offset: -4px;
+ }
+
+ button:active
+ {
+	border: 1px inset #3F3F3F;
+	background: #7F7F7F;
+	color: #000000;
+ }
