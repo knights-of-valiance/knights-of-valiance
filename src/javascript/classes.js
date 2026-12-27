@@ -659,7 +659,7 @@
 			// when prompted at the end of each chapter.
 			HARD: 2
 
-		})
+		});
 
 		// Character selection. See the "characters" directory.
 		static CharacterID = Object.freeze({
@@ -667,7 +667,7 @@
 			FLUFFTAIL: 0,
 			TY: 1
 			
-		})
+		});
 
 		// Stat condition to display
 		static StatCondition = Object.freeze({
@@ -681,7 +681,17 @@
 			INTELLIGENCE: 6,
 			STRENGTH: 7
 
-		})
+		});
+
+		// The layout of the UI
+		static UILayoutMode = Object.freeze({
+
+			NONE: 0,
+			MINIMAL: 1,
+			MODERATE: 2,
+			DETAILED: 3
+
+		});
 
 		// Constructor
 		constructor()
@@ -852,6 +862,107 @@
 		set worldY(v)
 		{
 			var addr = StorageUnit.makePointer(0x22, 0x42);
+			this.putWord(addr, v);
+		}
+
+		// The total number of available respawn chances. By using each one,
+		// the player can respawn at the most recently recorded position.
+		get availableRespawnChances()
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x48);
+			return this.getWord(addr);
+		}
+		set availableRespawnChances(v)
+		{
+			var addr = StorageUnit.makePointer(0x22, 0x48);
+			this.putWord(addr, v);
+		}
+
+		// Whether the player has used the first Respawn Chance. This will
+		// only be useful if the difficulty is set to Hard. Once the first
+		// Respawn Chance is used, the party can no longer Warp outside
+		// of battle, and suffers with a reduction in defense.
+		get hasUsedRespawnChance()
+		{
+			return (this.generalWord & 0x100) != 0;
+		}
+		set hasUsedRespawnChance(v)
+		{
+			if (v)
+				this.generalWord |= 0x100;
+			else
+				this.generalWord &= ~0x100;
+		}
+
+		// Whether the game has detected cheating. If this flag is set, then
+		// the game usually would alter its mechanics to make gameplay more
+		// difficult.
+		get cheatDetected()
+		{
+			return (this.generalWord & 0x200) != 0;
+		}
+		set cheatDetected(v)
+		{
+			if (v)
+				this.generalWord |= 0x200;
+			else
+				this.generalWord &= ~0x200;
+		}
+
+		// This flag is set when the game is completed.
+		get isCompleted()
+		{
+			return (this.generalWord & 0x8000) != 0;
+		}
+		set isCompleted(v)
+		{
+			if (v)
+				this.generalWord |= 0x8000;
+			else
+				this.generalWord &= ~0x8000;
+		}
+
+		// Whether or not the user has consented to having gameplay data
+		// logged. The implementation should comply with this, and only
+		// post gameplay data to webhooks when necessary.
+		get optedIn()
+		{
+			return (this.generalWord & 0x400) != 0;
+		}
+		set optedIn(v)
+		{
+			if (v)
+				this.generalWord |= 0x400;
+			else
+				this.generalWord &= ~0x400;
+		}
+
+		// The user's preferred UI layout
+		get uiLayout()
+		{
+			var addr = StorageUnit.makePointer(0x1, 0x0);
+			return this.getByte(addr);
+		}
+		set uiLayout(v)
+		{
+			var addr = StorageUnit.makePointer(0x1, 0x0);
+			if (!Number.isInt(v)) return;
+			if (v < 0 || v >= 4) return;
+			this.putByte(addr, v);
+		}
+
+		// Maximum optimized tiles to draw past the boundaries of the viewport.
+		// The engine may cull tiles past this margin.
+		get maxTilePadding()
+		{
+			var addr = StorageUnit.makePointer(0x2, 0x0);
+			return this.getWord(addr);
+		}
+		set maxTilePadding(v)
+		{
+			var addr = StorageUnit.makePointer(0x1, 0x0);
+			if (!Number.isInt(v)) return;
+			v = Math.min(v, 4096);
 			this.putWord(addr, v);
 		}
 	};

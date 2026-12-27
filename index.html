@@ -6,7 +6,7 @@
 		<meta name="og:locale" content="en_US">
 		<meta name="og:url" content="https://knights-of-valiance.github.io/knights-of-valiance">
 		<meta name="og:image" content="https://knights-of-valiance.github.io/knights-of-valiance/resrc/media/images/artwork/03FA0000.jpeg">
-		<meta name="version-code" content=""0000:0000">
+		<meta name="version-code" content=""0000:0001">
 		<link rel="icon" href="resrc/misc/icons/00.ico">
 		<link rel="stylesheet" href="src/css/style.css">
 		<script src="src/javascript/classes.js"></script>
@@ -149,26 +149,4 @@
 			<a href="README.md"> download>README.md</a> | <a href="SECURITY.md" download>SECURITY.md</a>
 		</footer>
 	</body>
-	<script>
-		(async function(){
-			var pf = 0;
-			var main_header = document.getElementById("main-header");
-			var main_footer = document.getElementById("main-footer");
-			var client = document.getElementById("client");
-
-			client.forEach((v)=>client.removeChild(v));
-
-			var pbase = document.createElement("canvas");
-			pbase.id = "client-main";
-			pbase.style = `
-				position: absolute;
-				left: 0%;
-				top: 0%;
-				width: 100%;
-				height: 100%;
-				background: #000000;
-			`;
-			client.appendChild(pbase);
-		})();
-	</script>
 </html>

@@ -38,7 +38,7 @@ You may not promote, commit, or encourage hate speech against anyone in the comm
 * Demographics
 * Disability
 
-Cyber bullying is considered a violation of these rules, and can result in being permanently blacklisted.
+**Cyber bullying** is considered a violation of these rules, and can result in being permanently blacklisted.
 
 ### Cheating, Hacking, & Exploiting
 
@@ -50,4 +50,4 @@ If you are found to run an inauthentic account (bot-like behavior), then you wil
 
 # Blacklisting System
 
-Users who violate the above rules or are believed to pose a risk to the community, or society in general, are added to the [blacklist](resrc/misc/blacklist.xml). This file contains an XML collection of `user` tags, each of which contains a set of attribues and text contents.
+Users who violate the above rules or are believed to pose a risk to the community, or society in general, are added to the [blacklist](resrc/misc/blacklist.xml). This file contains an XML collection of `user` tags, each of which contains a set of attribues and text contents. Those listed in the file are also disqualified from any future events, promotions, etc.
