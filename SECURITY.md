@@ -50,4 +50,4 @@ If you are found to run an inauthentic account (bot-like behavior), then you wil
 
 # Blacklisting System
 
-Users who violate the above rules or are believed to pose a risk to the community, or society in general, are added to the [blacklist](resrc/misc/blacklist.xml). This file contains an XML collection of `user` tags, each of which contains a set of attribues and text contents. Those listed in the file are also disqualified from any future events, promotions, etc.
+Users who violate the above rules or are believed to pose a risk to the community, or society in general, are added to the [blacklist](resrc/misc/xml/blacklist.xml). This file contains an XML collection of `user` tags, each of which contains a set of attribues and text contents. Those listed in the file are also disqualified from any future events, promotions, etc.
