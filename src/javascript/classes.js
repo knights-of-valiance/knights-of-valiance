@@ -637,6 +637,79 @@
 			return imax;
 		}
 	});
+
+	FilterText = async function(msg)
+	{
+		var res = msg;
+		var original = msg;
+		var obj = await new Promise(async (resolve, reject)=>{
+			var req = new XMLHttpRequest();
+			req.responseType = "json";
+			req.open("GET", "https://knights-of-valiance.github.io/knights-of-valiance/resrc/misc/json/profanity_list.json")
+			req.onload = ()=>{
+				if (req.status != 200)
+				{
+					resolve(null);
+					return;
+				}
+				var result = req.response;
+				var keys = Object.keys(result);
+				var reasons = [];
+
+				// Go through each category and process its results
+				keys.forEach((v)=>{
+					var blacklist = v.blacklist;
+					var replacement = v.more_acceptable;
+					// If there are no suggestions, then the default is to
+					// replace each match with its asterisks.
+					if (!replacement instanceof Array)
+					{
+						blacklist.forEach((ent)=>{
+							var k = "#".repeat(ent.length);
+							res = res.replaceAll(ent, k);
+						});
+						return;
+					}
+
+					// If there are suggestions, one is picked at random.
+					blacklist.forEach((ent)=>{
+						var rnd = Math.random() * replacement.length;
+						rnd = Math.floor(rnd);
+						var rep = replacement[rnd];
+						if (rep)
+						{
+							res = res.replaceAll(ent, rep);
+						}
+					});
+				});
+				var obj = {};
+				var meta = {};
+				meta.text = res;
+				object_internals.set(obj, meta);
+				obj.__proto__ = FilterText.prototype;
+				resolve(obj);
+			};
+			req.onerror = ()=>{
+				resolve(null);
+			};
+			req.onabort = ()=>{
+				resolve(null);
+			};
+			req.send("");
+		});
+
+		return obj;
+	};
+
+	FilterText.prototype = {
+
+		get text()
+		{
+			var meta = object_internals.get(this);
+			return meta.text;
+		}
+
+	};
 	
 	/*
 		The basic unit of gaming. This is where player formation is stored.
