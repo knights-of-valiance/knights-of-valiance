@@ -710,6 +710,286 @@
 		}
 
 	};
+
+	if ("LanguageModel" in globalThis)
+	{
+		HTMLChatbotPanel = class extends HTMLAdvancedElement
+		{
+			constructor()
+			{
+				super();
+				var meta = object_internals.get(this);
+				meta.mode = "main";
+				meta.body = null;
+				meta.model = null;
+				meta.status = null;
+				meta.input = null;
+				meta.statusText = "";
+				meta.incomingRequest = null;
+				meta.init_resolve = ()=>{};
+				meta.init_reject = ()=>{};
+				var promise = new Promise((resolve, reject)=>{
+					meta.init_resolve = resolve;
+					meta.init_reject = reject;
+				})
+				meta.promise = promise;
+			}
+			connectedCallback()
+			{
+				var root = this.attachShadow({mode: "open"});
+				var meta = object_internals.get(this);
+				var style = document.createElement("style");
+				style.innerText = `
+					* {
+						box-sizing: border-box;
+					}
+					main
+					{
+						background: #F3F1F0;
+						color: #303030;
+						font: 14pt sans-serif;
+						overflow: auto;
+					}
+					a
+					{
+						text-decoration: solid underline;
+					}
+					input[type="text"]
+					{
+						background: #70A3FF;
+						color: #303740;
+						font: 10pt sans-serif;
+						padding: 0.2cm;
+						border-radius: 0.18cm;
+						box-shadow: inset 0.2cm 0.2cm -0.3cm #0000007F, inset -0.15cm -0.15cm 0.2cm #FFFFFF7F;
+					}
+				`;
+
+				root.appendChild(style);
+
+				var main = document.createElement("main");
+				root.appendChild(main);
+
+				var base = document.createElement("div");
+				base.style = `
+					position: absolute;
+					left: 0%;
+					top: 0%;
+					width: 100%;
+					height: calc((100%) - (14pt) - (0.3cm) - (2px));
+					overflow: auto;
+					text-align: center;
+					box-align: center;
+				`;
+				main.appendChild(base);
+				var slot = document.createElement("slot");
+				base.appendChild(slot);
+				meta.body = base;
+
+				var content_warning = document.createElement("div");
+				base.appendChild(content_warning);
+				content_warning.innerText = "This element is powered by AI and can make mistakes.";
+				
+				// Status header
+				var status_header = document.createElement("div");
+				base.appendChild(status_header);
+				status_header.style = `
+					width: 100%;
+					overflow: none;
+					padding: 0.3cm 0.05cm;
+					font: 14pt sans-serif;
+				`;
+				status_header.innerText = "Type in a prompt to continue.";
+				meta.status = status_header;
+				meta.statusText = "";
+				
+				var footer = document.createElement("footer");
+				footer.style = `
+					position: absolute;
+					left: 0%;
+					top: calc((100%0) - (14pt) - (0.3cm) - (2px));
+					width: 100%;
+					height: calc((14pt) + (0.3cm) + (2px));
+					overflow: auto;
+				`;
+
+				main.appendChild(footer);
+
+				var input = document.createElement("input");
+				input.style = `
+					position: absolute;
+					left: 0%;
+					top: 0%;
+					width: calc((100%) - (200px));
+					height: 100%;
+					overflow: auto;
+					font: 14pt sans-serif;
+				`;
+				input.type = "text";
+				footer.appendChild(input);
+
+				var btn = document.createElement("button");
+				btn.style = `
+					position: absolute;
+					left: calc((100%) - (200px));
+					top: 0%;
+					width: 200px;
+					height: 100%;
+					overflow: auto;
+					font: 14pt sans-serif;
+				`;
+				footer.appendChild(btn);
+
+				btn.onclick = async (ev)=>{
+					if (ev.button != 0)
+						ev.preventDefault();
+					else
+					{
+						var text = input.text;
+						input.text = "";
+						await this.prompt(text);
+					}
+				}
+
+				meta.input = input;
+
+				meta.init_resolve();
+			}
+			get input()
+			{
+				var meta = object_internals.get(this);
+				if (meta.input === null)
+					return null;
+				return meta.input.text;
+			}
+			set input(t)
+			{
+				if (typeof(t) == "string")
+				{
+					var meta = object_internals.get(this);
+					if (meta.input !== null)
+						meta.input.text = t;
+				}
+			}
+
+			get model()
+			{
+				var meta = object_internals.get(this);
+				var expectedInputs = [
+					{
+						type: "text",
+						languages: "en"
+					}
+				];
+				var expectedOutputs = [];
+				var initialPrompts = [];
+				expectedOutputs.push({
+					type: "text",
+					languages: ["en"]
+				});
+				if (this.hasAttribute("prompt"))
+				{
+					var prompt_text = this.getAttribute("prompt");
+					initialPrompts.push({
+						role: "system",
+						content: {
+							type: "text",
+							value: prompt_text
+						},
+						prefix: false
+					})
+				}
+				return {
+					expectedInputs: expectedInputs,
+					expectedOutputs: expectedOutputs,
+					initialPrompts: initialPrompts
+				}
+			}
+
+			async prompt(text)
+			{
+				if (typeof(text) != "string") return;
+				var meta = object_internals.get(this);
+				try {
+					if (meta.model === null)
+					{
+						var src = this.model;
+						var available = await LanguageModel.availability(src);
+						if (available == "available")
+						{
+							var model = await LanguageModel.create(src);
+							meta.model = model;
+							meta.init_resolve();
+							meta.status.innerText = "Ready";
+							model.oncontextoverflow = async ()=>{
+								var alert = document.createElement("div");
+								alert.classList.add("warning");
+								var hdr = document.createElement("h1");
+								hdr.innerText = "You have reached the limit!":
+								alert.appendChild(hdr);
+								var body = document.createElement("p");
+								body.innerText = "Visit your browser's website to learn how to upgrade.";
+								alert.appendChild(body);
+								meta.body.appendChild(alert);
+								model.destroy();
+								meta.model = null;
+								meta.status.innerText = "Quota exceeded. Try again.";
+							};
+						}
+					}
+				}
+				catch (err)
+				{
+					var errmsg = document.createElement("div");
+					errmsg.classList.add("error");
+					meta.body.appendChild(errmsg);
+					errmsg.innerText = err.message;
+					return;
+				}
+				var input = {
+					role: "user",
+					content: {
+						type: "text",
+						value: text
+					},
+					prefix: false
+				}
+				var pbox_main = document.createElement("article");
+				meta.body.appendChild(pbox_main);
+				var b = document.createElement("b");
+				pbox_main.appendChild(b);
+				b.innerText = "User: ";
+				var c = document.createElement("span");
+				c.style = `
+					font-style: lighter;
+					color: #36321F;
+				`;
+				pbox_main.appendChild(c);
+				c.innerText = text;
+				var response = "";
+				try {
+					response = await meta.model.prompt(text)
+				}
+				catch (err)
+				{
+					var errmsg = document.createElement("div");
+					errmsg.classList.add("error");
+					meta.body.appendChild(errmsg);
+					errmsg.innerText = err.message;
+					return;
+				}
+				var box = document.createElement("article");
+				meta.body.appendChild(box);
+				var rxt = document.createElement("b");
+				rxt.innerText = "Response: ";
+				box.appendChild(rxt);
+				var rxp = document.createElement("span");
+				rxp.innerText = response;
+				box.appendChild(rxp);
+			}
+		};
+		customElements.define("chatbot-panel", HTMLChatbotPanel);
+	}
 	
 	/*
 		The basic unit of gaming. This is where player formation is stored.
