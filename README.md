@@ -3,7 +3,7 @@ Long ago, since the beginning of time recorded in history, the world was peacefu
 
 ![Cover image](resrc/media/images/logo_cover.png)
 
-Visit [the Github.io page]](https://knights-of-valiance.github.io/knights-of-valiance/) for information, to view artwork, and more.
+Visit [the Github.io page](https://knights-of-valiance.github.io/knights-of-valiance/) for information, to view artwork, and more.
 
 # Characters
 

@@ -720,19 +720,23 @@
 				super();
 				var meta = object_internals.get(this);
 				meta.mode = "main";
+				meta.resolve_init = null;
+				eeta.promise = null;
 				meta.body = null;
-				meta.model = null;
-				meta.status = null;
 				meta.input = null;
+				meta.status = null;
+				meta.button = null;
+				meta.panel = null;
+				meta.blocked = null;
+				meta.progress = null;
+				meta.model = null;
+				meta.cooldown = false;
+				meta.statusBox = null;
 				meta.statusText = "";
-				meta.incomingRequest = null;
-				meta.init_resolve = ()=>{};
-				meta.init_reject = ()=>{};
-				var promise = new Promise((resolve, reject)=>{
-					meta.init_resolve = resolve;
-					meta.init_reject = reject;
+
+				meta.promise = new Promise((resolve)=>{
+					meta.resolve_init = resolve;
 				})
-				meta.promise = promise;
 			}
 			connectedCallback()
 			{
@@ -740,252 +744,527 @@
 				var meta = object_internals.get(this);
 				var style = document.createElement("style");
 				style.innerText = `
-					* {
-						box-sizing: border-box;
-					}
-					main
+					:host
 					{
-						background: #F3F1F0;
-						color: #303030;
+						background: #307050;
+						color: #D3FFA9;
 						font: 14pt sans-serif;
+					}
+					section
+					{
+						overflow: hidden;
+						margin: 0.3cm;
+						background: #146030;
 						overflow: auto;
 					}
-					a
+					:heading
 					{
-						text-decoration: solid underline;
+						font: 15pt sans-serif;
+						font-weight: bolder;
+						font-style: none;
+						text-decoration: none;
+						color: inherit;
+						filter: none;
+						padding: 0cm;
+						margin: 0.3cm 0.1cm;
+					}
+					article.request
+					{
+						background: #509F43;
+						color: #A3FF9B;
+						padding: 0.3cm;
+						margin: 0.1cm;
+						border-radius: 0.3cm;
+						font: 8pt sans-serif;
+						text-align: right;
+						box-align: right;
+					}
+					article.response
+					{
+						background: #147030;
+						color: #70FF50;
+						padding: 0.14cm;
+						margin: 1.0cm;
+						border-radius: 0.14cm;
+						font: 12pt sans-serif;
+						text-align: left;
+						box-align: left;
+					}
+					article.status
+					{
+						color: #FFFFFF7F;
+					}
+					h1
+					{
+						font: 30pt sans-serif;
+						font-weight: bold;
+						font-style: none;
+					}
+					h2
+					{
+						font: 24pt sans-serif;
+						font-weight: bolder;
+						font-styile: italic;
+					}
+					h3
+					{
+						font: 20pt sans-serif;
+						font-weight: bold;
+						font-style: italic;
+					}
+					div.warning,section.warning,article.warning
+					{
+						background: #736F03;
+						color: #FFF314;
+						border: 2pt solid #FFFE34;
+						border-radius: 0.4cm;
+						padding: 0.33cm;
+						margin: 0.1cm;
+					}
+					div.error,section.error,article.error
+					{
+						background: #7F1410;
+						color: #FF2020;
+						border: 2pt solid #FF2020;
+						border-radius: 0.3cm;
+						margin: 0.27cm;
+						font: 14pt sans-serif;
 					}
 					input[type="text"]
 					{
-						background: #70A3FF;
-						color: #303740;
+						background: #0F7B03;
+						color: #7FFF5B;
+						font: 8pt sans-serif;
+						overflow: auto;
+						padding: 0.1cm;
+						border-radius: 0.1cm;
+						text-align: left;
+					}
+					button
+					{
+						background: #7F7F7F;
+						color: #FFFFFF;
 						font: 10pt sans-serif;
-						padding: 0.2cm;
-						border-radius: 0.18cm;
-						box-shadow: inset 0.2cm 0.2cm -0.3cm #0000007F, inset -0.15cm -0.15cm 0.2cm #FFFFFF7F;
+						padding: 0.3cm;
+						overflow: hidden;
+						border-radius: 0.1cm;
+						box-shadow: inset -0.2cm -0.2cm 0.3cm #0000007F, inset 0.15cm 0.15cm 0.2cm #FFFFFF7F;
+						border: none;
+						font-weight: none;
+					}
+					button:active
+					{
+						box-shadow: inset 0.2cm 0.2cm 0.3cm #0000007F, inset -0.15cm -0.15cm 0.2cm #FFFFFF7F;
+					}
+					a[href^="https://"]::before
+					{
+						content: "🔗";
+					}
+					a[href^="mailto:"]::before
+					{
+						content: "✉";
+					}
+					a[href^="tel:"]:before
+					{
+						content: "📞";
+					}
+					a
+					{
+						text-decoration: none;
+						color: inherit;
+						font-weight: bolder;
+					}
+					a:hover
+					{
+						text-decoration: solid underline;
+					}
+					::selection
+					{
+						background: #EFFFE6;
+						color: #057B34;
 					}
 				`;
-
 				root.appendChild(style);
-
-				var main = document.createElement("main");
-				root.appendChild(main);
-
-				var base = document.createElement("div");
-				base.style = `
+				var body = document.createElement("main");
+				body.style = `
 					position: absolute;
 					left: 0%;
 					top: 0%;
 					width: 100%;
-					height: calc((100%) - (14pt) - (0.3cm) - (2px));
+					height: calc((100%) - (0.3cm) - (14pt) - (2px));
 					overflow: auto;
-					text-align: center;
-					box-align: center;
 				`;
-				main.appendChild(base);
-				var slot = document.createElement("slot");
-				base.appendChild(slot);
-				meta.body = base;
-
-				var content_warning = document.createElement("div");
-				base.appendChild(content_warning);
-				content_warning.innerText = "This element is powered by AI and can make mistakes.";
-				
-				// Status header
-				var status_header = document.createElement("div");
-				base.appendChild(status_header);
-				status_header.style = `
-					width: 100%;
-					overflow: none;
-					padding: 0.3cm 0.05cm;
-					font: 14pt sans-serif;
-				`;
-				status_header.innerText = "Type in a prompt to continue.";
-				meta.status = status_header;
-				meta.statusText = "";
-				
+				root.appendChild(body);
 				var footer = document.createElement("footer");
 				footer.style = `
 					position: absolute;
 					left: 0%;
-					top: calc((100%0) - (14pt) - (0.3cm) - (2px));
+					top: calc((100%) - (0.3cm) - (14pt) - (2px));
 					width: 100%;
-					height: calc((14pt) + (0.3cm) + (2px));
+					height: calc((0.3cm) = (14pt) + (2px));
 					overflow: auto;
 				`;
-
-				main.appendChild(footer);
-
+				root.appendChild(footer);
+				meta.body = body;
 				var input = document.createElement("input");
+				input.type = "text";
 				input.style = `
 					position: absolute;
-					left: 0%;
-					top: 0%;
+					left: 0cm;
+					top: 0cm;
 					width: calc((100%) - (200px));
 					height: 100%;
 					overflow: auto;
-					font: 14pt sans-serif;
 				`;
-				input.type = "text";
 				footer.appendChild(input);
-
-				var btn = document.createElement("button");
-				btn.style = `
+				meta.input = input;
+				var button = document.createElement("button");
+				button.style = `
 					position: absolute;
 					left: calc((100%) - (200px));
-					top: 0%;
+					top: 0cm;
 					width: 200px;
 					height: 100%;
-					overflow: auto;
-					font: 14pt sans-serif;
+					overflow: hidden;
 				`;
-				footer.appendChild(btn);
+				button.innerText = ">>";
+				footer.appendChild(button);
+				var status_header = document.createElement("div");
+				status_header.classList.add("status");
+				var status_h1 = document.createElement("h1");
+				status_h1.innerText = "Status";
+				status_header.appendChild(status_h1);
+				body.appendChild(status_header);
+				var warning = document.createElement("warning");
+				warning.innerText = "WARNING: This chat room uses AI. Conversations may not be as expected, and in some cases, the AI may typically give inappropriate responses.";
+				status_header.appendChild(warning);
+				
+				var slot = document.createElement("slot");
+				body.appendChild(slot);
 
-				btn.onclick = async (ev)=>{
+				body.onclick = (ev)=>{
 					if (ev.button != 0)
+					{
 						ev.preventDefault();
-					else
-					{
-						var text = input.text;
-						input.text = "";
-						await this.prompt(text);
-					}
-				}
-
-				meta.input = input;
-
-				meta.init_resolve();
-			}
-			get input()
-			{
-				var meta = object_internals.get(this);
-				if (meta.input === null)
-					return null;
-				return meta.input.text;
-			}
-			set input(t)
-			{
-				if (typeof(t) == "string")
-				{
-					var meta = object_internals.get(this);
-					if (meta.input !== null)
-						meta.input.text = t;
-				}
-			}
-
-			get model()
-			{
-				var meta = object_internals.get(this);
-				var expectedInputs = [
-					{
-						type: "text",
-						languages: "en"
-					}
-				];
-				var expectedOutputs = [];
-				var initialPrompts = [];
-				expectedOutputs.push({
-					type: "text",
-					languages: ["en"]
-				});
-				if (this.hasAttribute("prompt"))
-				{
-					var prompt_text = this.getAttribute("prompt");
-					initialPrompts.push({
-						role: "system",
-						content: {
-							type: "text",
-							value: prompt_text
-						},
-						prefix: false
-					})
-				}
-				return {
-					expectedInputs: expectedInputs,
-					expectedOutputs: expectedOutputs,
-					initialPrompts: initialPrompts
-				}
-			}
-
-			async prompt(text)
-			{
-				if (typeof(text) != "string") return;
-				var meta = object_internals.get(this);
-				try {
-					if (meta.model === null)
-					{
-						var src = this.model;
-						var available = await LanguageModel.availability(src);
-						if (available == "available")
+						if (ev.button == 2)
 						{
-							var model = await LanguageModel.create(src);
-							meta.model = model;
-							meta.init_resolve();
-							meta.status.innerText = "Ready";
-							model.oncontextoverflow = async ()=>{
-								var alert = document.createElement("div");
-								alert.classList.add("warning");
-								var hdr = document.createElement("h1");
-								hdr.innerText = "You have reached the limit!":
-								alert.appendChild(hdr);
-								var body = document.createElement("p");
-								body.innerText = "Visit your browser's website to learn how to upgrade.";
-								alert.appendChild(body);
-								meta.body.appendChild(alert);
-								model.destroy();
-								meta.model = null;
-								meta.status.innerText = "Quota exceeded. Try again.";
-							};
+							of ("openContextMenu" in this)
+								this.openContextMenu();
 						}
 					}
 				}
-				catch (err)
+
+				button.onclick = (ev)=>{
+					if (ev.button != 0)
+					{
+						ev.preventDefault();
+						return;
+					}
+					var text = input.text;
+					input.text = "";
+					this.prompt(text);
+				}
+
+				meta.init_resolve();
+			}
+
+			get user()
+			{
+				if (this.hasAttribute("user"))
+					return this.getAttribute("user");
+				return "Me";
+			}
+			get displayName()
+			{
+				if (this.hasAttribute("name"))
+					return this.getAttribute("name");
+				return "";
+			}
+
+			postStatus(text)
+			{
+				var meta = object_internals.get(this);
+				if (typeof(text) == "string")
 				{
-					var errmsg = document.createElement("div");
-					errmsg.classList.add("error");
-					meta.body.appendChild(errmsg);
-					errmsg.innerText = err.message;
+					var section = document.createElement("article");
+					section.classList.add("status");
+					var small = document.createElement("small");
+					section.appendChild(small);
+					meta.body.appendChild(section);
+					small.innerText = text;
 					return;
 				}
-				var input = {
-					role: "user",
-					content: {
-						type: "text",
-						value: text
-					},
-					prefix: false
+				if (text instanceof Error)
+				{
+					var section = document.createElement("article");
+					section.classList.add("error");
+					var name = document.createElement("h1");
+					name.innerText = text.name;
+					section.appendChild(name);
+					var msgb = document.createElement("p");
+					msgb.innerText = text.message;
+					section.appendChild(msgb);
+					meta.body.appendChild(section);
+
+					// Handle AggregateError entries
+					if (text instanceof AggregateError)
+					{
+						var errlist = text.errors;
+						errlist.forEach((entry)=>{
+							this.alertStatus(entry);
+						});
+					}
+					return;
 				}
-				var pbox_main = document.createElement("article");
-				meta.body.appendChild(pbox_main);
-				var b = document.createElement("b");
-				pbox_main.appendChild(b);
-				b.innerText = "User: ";
-				var c = document.createElement("span");
-				c.style = `
-					font-style: lighter;
-					color: #36321F;
-				`;
-				pbox_main.appendChild(c);
-				c.innerText = text;
-				var response = "";
-				try {
-					response = await meta.model.prompt(text)
+			}
+
+			say(text)
+			{
+				if (typeof(text) != "string")
+					return;
+				
+				var meta = object_internals.get(this);
+
+				// Wait for the connection to start
+				await meta.promise;
+
+				var body = meta.body;
+
+				// Message input
+				var article = document.createElement("article");
+				article.classList.add("request");
+				body.appendChild(article);
+
+				// Determine the user
+				if (this.hasAttribute("user"))
+				{
+					var h1 = document.createElement("h1");
+					h1.innerText = this.getAttribute("user");
+					article.appendChild(h1);
+				}
+
+				// Message
+				var msg = document.createElement("p");
+				msg.innerText = text;
+				article.appendChild(msg);
+			}
+			reply(text)
+			{
+				if (typeof(text) != "string")
+					return;
+				if (typeof(text) != "string")
+					return;
+				var meta = object_internals.get(this);
+				await meta.promise;
+				var body = meta.body;
+
+				var article = document.createElement("article");
+				article.classList.add("reply");
+				body.appendChild(article);
+				if (this.hasAttribute("name"))
+				{
+					var h1 = document.createElement("h1");
+					h1.innerText = this.getAttribute("name");
+					article.appendChild(h1);
+				}
+				var p = document.createElement("p");
+				p.innerText = text;
+				article.appendChild(p);
+			}
+			async prompt(text)
+			{
+				if (typeof(text) != "string")
+					return;
+				var meta = object_internals.get(this);
+				try
+				{
+					// Closed when the program is cooled down
+					if (meta.cooldown) return;
+					meta.cooldown = true;
+					if (this.model == null)
+						{
+
+						// Initial model
+						var format = {
+							expectedInputs: [
+								{
+									type: "text",
+									languages: ["en", "fr", "jp"]
+								}
+							],
+							expectedOutputs: [
+								{
+									type: "text",
+									languages: ["en", "fr", "jp"]
+								}
+							]
+						}
+
+						this.postStatus("Checking model availability...");
+						// Check the status of the model
+						var status = await LanguageModel.availability(format);
+						if (status == "unavailable")
+						{
+							meta.cooldown = false;
+							// Not supported yet
+							this.showError("AI models are not supported.");
+							return;
+						}
+
+						// If a download is available, show the user a full screen prompt.
+						if (status == "downloadable")
+						{
+							this.postStatus("Requires download");
+
+							var promise = new Promise(async (resolve)=>{
+								var msg = document.createElement("article");
+								msg.classList.add("alert");
+								meta.body.appendChild(msg);
+								var hdr = document.createElement("h1");
+								hdr.innerText = "Download available";
+								msg.appendChild(hdr);
+								var p = document.createElement("p");
+								msg.appendChild(p);
+								p.innerText = "Please click the button below to download.";
+								var btn = document.createElement("button");
+								btn.innerText = "Download";
+								msg.appendChild(btn);
+								btn.onclick = (ev)=>{
+									if (ev.button != 0)
+									{
+										ev.preventDefault();
+										return;
+									}
+									resolve();
+									meta.body.removeChild(msg);
+								}
+							});
+							await promise;
+						}
+						if (status != "downloading")
+						{
+							meta.cooldown = false;
+							return;
+						}
+						var initial_prompts = [];
+
+						// Append the 'model' attribute
+						var base_prompt = "";
+
+						// Initializing fetch request
+						var fetchreq = await fetch("resrc/misc/m");
+						if (fetchreq.ok)
+						{
+							var body = fetchreq.body;
+							this.postStatus("Requesting system prompt...");
+							var reader = await body.getReader();
+							while (true)
+							{
+								var response = await reader.read();
+								if (response.done)
+									break;
+								var chunk = response.value;
+								var str = String.fromCharCode(...chunk);
+								base_prompt += str;
+							}
+						}
+
+						if (this.hasAttribute("model"))
+						{
+							var pr = this.getAttribute("model");
+							base_prompt += pr;
+						}
+
+						// Add to the initial prompt
+						initial_prompts.push({
+							role: "system",
+							content: base_prompt
+						});
+
+						format.monitor = (monitor)=>{
+							monitor.downloadprogress = (event)=>{
+								if (event.lengthComputable)
+								{
+									var lens = event.loaded / event.total;
+									lens *= 100;
+									var pstr = Math.floor(lens);
+									var str = `Downloading ${pstr}%`;
+									this.postStatus(str);
+									return;
+								}
+								this.postStatus("Downloading...");
+							}
+						};
+
+						format.initialPrompts = initial_prompts;
+						
+						var model = await LanguageModel.create(format);
+						if (model != null)
+						{
+							this.model = model;
+						}
+					}
+					
+					var model = this.model;
+
+					var prompt = [
+						{
+							role: "user",
+							content: [
+								{
+									type: "text",
+									value: text
+								}
+							],
+							prefix: false
+						}
+					];
+					this.postStatus("Measuring token usage...");
+					var usage = await model.measureContextUsage(prompt);
+					var current = model.contextUsage;
+					var total = model.contextWindow;
+					var res = current + usage;
+					if (res >= total)
+					{
+						this.status = "";
+						meta.cooldown = false;
+						this.showError("Your tokens have run out. Try again later.");
+						return;
+					}
+
+					this.postStatus("Fetching response...");
+					var response = await model.promptStreaming(prompt);
+
+					var reader = await response.getReader();
+					var response_box = document.createElement("article");
+					response_box.classList.add("reply");
+					meta.body.appendChild(response_box);
+					response_box.style = `
+						text-align: left;
+					`;
+					var reply = "";
+					while (true)
+					{
+						var chunk = await reader.read();
+						if (chunk.done) break;
+						var data = chunk.value;
+						var str = String.fromCharCode(...data);
+						var span = document.createElement("span");
+						span.innerText = str;
+						reply += str;
+						response_box.appendChild(span);
+					}
+					meta.body.removeChild(response_box);
+					this.reply(reply);
+
+					meta.cooldown = false;
 				}
 				catch (err)
 				{
-					var errmsg = document.createElement("div");
-					errmsg.classList.add("error");
-					meta.body.appendChild(errmsg);
-					errmsg.innerText = err.message;
+					this.postStatus(err);
+					meta.cooldown = false;
 					return;
 				}
-				var box = document.createElement("article");
-				meta.body.appendChild(box);
-				var rxt = document.createElement("b");
-				rxt.innerText = "Response: ";
-				box.appendChild(rxt);
-				var rxp = document.createElement("span");
-				rxp.innerText = response;
-				box.appendChild(rxp);
 			}
 		};
 		customElements.define("chatbot-panel", HTMLChatbotPanel);
