@@ -1,53 +1,37 @@
-# Rules & Guidelines
+# [The Prism Realm](https://feednom.com/invite/knightsofvaliance) - Rules & Guidelines
 
-By joining the Prism Realm, you agree to abide by the rules and conditions specified below, and you acknowledge that failure to comply with these rules may result in a ban from the community.
+The Prism Realm is a safe space to communicate, socialize, and rally up for a great journey. By joining us on our journey, you agree to abide by the following rules, and acknowledge that failure to do so may lead to permanent removal. Some rules are enforced which may not be listed here, and members may be removed with or without confirmation or warning, for any reason not listed here.
 
-## Safety & Security
+## Sharing Sensitive Details
 
-Here in the Prism Realm, safety and security are top priority.
+You may not present, dicuss, or share topics that may initiate or cause distress or harm. This includes political or religious views, which may cause flame wars.
 
-### Scamming & Hacking
-
-You may not manipulate others into making purchases or investments in consumer products that do not exist. In addition, you may not make false promises with the intent to gain sensitive information, as described in the next section.
-
-### Sensitive Details
-
-You may not share any information that can be used to personally identify you or anyone else, regardless of consent. This includes:
-* First and last names
-* IP addresses
+You may not request, share, discuss, or ask for personally identifiable details about you or others, consensually or non-consensually. This includes but is not limited to:
 * Emails
-* Social security numbers
 * Phone numbers
+* IP addresses
+* Social security numbers
 * Credit card numbers
-* Passwords
 
-PII sharing is strictly prohibited in public spaces, and content containing such details will be removed on sight.
+## Cyber bullying
 
-### Selfies & Photos
+To keep the community safe for everyone, cyber bullying is not permitted.
 
-Your personal selfies are considered PII under the above section due to the fact that photos contain metadata, and that AI can be used to analyze the photos and find the identity behind faces. Therefore, you may not share irl photos on Discord or Stoat.
+## Explicit content
 
-### Harrassment & Cyber Bullying
+You may not share or upload explicit content except in channels marked <b>Explicit</b>. On [X](https://x.com/knightsofvalls), explcit content is prohibited entirely.
 
-You may not promote, commit, or encourage hate speech against anyone in the community, regardless of:
-* Ethnicity
-* Race
-* Gender
-* Social Status
-* Age
-* Demographics
-* Disability
+Certain adult material may be shared via [Fluffy's X account](https://x.com/blueflufftail).
 
-**Cyber bullying** is considered a violation of these rules, and can result in being permanently blacklisted.
+## Spamming & Mass Reporting
 
-### Cheating, Hacking, & Exploiting
+You can not send DMs or post content that appears inauthentic. This includes:
+* Walls of text
+* Repetitive posts
+* Comments with duplicate text
 
-You may not publish code that disrupts or modifies protected memory, storage, or other components. This includes but is not limited to trojans, worms, cheat engines, hacking tools, etc.
+You may not reply with or promote content with the intent to manipulate others into purchasing or investing in products that do not exist.
 
-## Authenticity
+# The Blacklist System
 
-If you are found to run an inauthentic account (bot-like behavior), then you will be added to the blacklist.
-
-# Blacklisting System
-
-Users who violate the above rules or are believed to pose a risk to the community, or society in general, are added to the [blacklist](resrc/misc/xml/blacklist.xml). This file contains an XML collection of `user` tags, each of which contains a set of attribues and text contents. Those listed in the file are also disqualified from any future events, promotions, etc.
+Failure to comply with the rules listed here can result in getting banned from the community. There is also a [blacklist system](https://knights-of-valiance.github.io/knights-of-valiance/resrc/misc/xml/blacklist.xml). This system displays X users, and will include Freednom handles as well. If you are violating any of the above rules listed, or are believed to be a safety risk, you will be added to the blacklist. Businesses and other organizations should use this to identify and block other users.
