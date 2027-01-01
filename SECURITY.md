@@ -1,37 +1,89 @@
-# [The Prism Realm](https://feednom.com/invite/knightsofvaliance) - Rules & Guidelines
+# Rules & Guidelines
 
-The Prism Realm is a safe space to communicate, socialize, and rally up for a great journey. By joining us on our journey, you agree to abide by the following rules, and acknowledge that failure to do so may lead to permanent removal. Some rules are enforced which may not be listed here, and members may be removed with or without confirmation or warning, for any reason not listed here.
+By joining the Prism Realm, you agree to abide by the following rules and guidelines, and acknowledge that violating these rules can result in a permanent ban from the community, and could also result in getting [blacklisted](https://knights-of-valiance.github.io/knights-of-valiance/resrc/misc/xml/lbacklist.xml).
 
-## Sharing Sensitive Details
+## Political & Religious Topics
 
-You may not present, dicuss, or share topics that may initiate or cause distress or harm. This includes political or religious views, which may cause flame wars.
+Discussion of political or religious topics are permitted, given they do not constitute or result in flame wars, encourage riots, cause harm, etc. Certain topics regarding terrorism are strictly prohibited.
 
-You may not request, share, discuss, or ask for personally identifiable details about you or others, consensually or non-consensually. This includes but is not limited to:
-* Emails
-* Phone numbers
-* IP addresses
-* Social security numbers
-* Credit card numbers
+Religious discussions that conflict with multiple parties is strictly forbidden.
 
-## Cyber bullying
+## Media Replies in Posts
 
-To keep the community safe for everyone, cyber bullying is not permitted.
+Certain rules apply to replies containing media attachments, including audio, video, and images.
 
-## Explicit content
+### NSFW Content
 
-You may not share or upload explicit content except in channels marked <b>Explicit</b>. On [X](https://x.com/knightsofvalls), explcit content is prohibited entirely.
+On certain channels depicting [Fluffy](https://x.com/blueflufftail), given the original post already contains suggestive content, users may reply with suggestive media, text, etc. This includes:
+* Explicit roleplay
+* Images or videos containing partial nudity
+* Characters depicted in explicit acts, given they are above 18
 
-Certain adult material may be shared via [Fluffy's X account](https://x.com/blueflufftail).
+### Advertisements
 
-## Spamming & Mass Reporting
+Advertisements in products within replies are not permitted, as they are considered spam. This includes media, photos, etc. All content displayed with the "Ad" label is exempt from this rule.
 
-You can not send DMs or post content that appears inauthentic. This includes:
-* Walls of text
-* Repetitive posts
-* Comments with duplicate text
+### Copyright & Trademark Content
 
-You may not reply with or promote content with the intent to manipulate others into purchasing or investing in products that do not exist.
+Content that contains copyrighted or trademarked material is permitted, given that the original holder:
+* Has explicitly granted the rights to the content
+* Does not contain any other rule-violating content
+* Provided the license to use the content
 
-# The Blacklist System
+By posting an image or video in a reply to a [Feednom post](https://feednom.com/blueflufftail), you grant the right to screenshot the reply, or use the content for any purpose. If you do not wish to have your reply used in the future, then you must avoid replying to any of these Feednom posts.
 
-Failure to comply with the rules listed here can result in getting banned from the community. There is also a [blacklist system](https://knights-of-valiance.github.io/knights-of-valiance/resrc/misc/xml/blacklist.xml). This system displays X users, and will include Freednom handles as well. If you are violating any of the above rules listed, or are believed to be a safety risk, you will be added to the blacklist. Businesses and other organizations should use this to identify and block other users.
+## Abusing the Reporting System (See Below)
+
+You may not abuse the reporting system provided in the Google Forms, or misuse the system that is designed to assist with the blacklist.
+
+## Inauthentic Behaviors
+
+To ensure the integrity of the Prism Realm community, you must not participate in artifical engagement. This includes the following:
+* Third-party app usage to gain followers
+* Selling followers or reply bots
+* Using automated systems to bot engagement
+* Copy-and-paste replies and comments
+
+## Sensitive Information
+
+You may not share sensitive details that could be used to personally identify someone. However, usernames and other publicly available information is permitted
+
+### Permitted Information
+
+You may share publicly available information about yourself or others, given all individuals identified have agreed to have this information available within the community. This includes:
+* Usernames
+* Display names
+* Links to social media profiles
+
+By providing the above information, you agree that the individuals identified:
+* Agreed to have the information shared in the community, as a reply or comment
+* Agreed to have the information publicly available
+* Is at least 18 years of age
+
+You also acknowledge that the information provided is also publicly available elsewhere on the Internet, such as a personal social media account, business website, etc.
+
+### Prohibited Information
+
+You may not share or ask for personally identifiable information about you or others, regardless of consent. This includes but is not limited to:
+* Street address
+* Credit card number
+* Social security number
+* Phone number
+* Password
+* IP address
+* Account 2FA codes
+
+## Cyber bullying & Harassment
+
+To keep the community safe, attempts to bully, harass, or attack others is strictly prohibited. This includes:
+* Mass reporting campaigns
+* Harassment gang activity
+* Death threats
+* Stalking
+* Hate speech
+
+Such behavior can result in getting blacklisted.
+
+# The reporting system
+
+You may report any bugs or abusive behavior by filling out [this form](https://docs.google.com/forms/d/e/1FAIpQLScVIKFjgnWtf8lwda3yoCdr7ZsEOIwubePEJz-Bc2zSkzLWSQ/viewform?usp=header).
