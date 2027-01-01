@@ -1273,7 +1273,7 @@
 	/*
 		The basic unit of gaming. This is where player formation is stored.
 	*/
-	Game = class extends StorageUnit
+	GameData = class extends StorageUnit
 	{
 		// The difficulty level of the game
 		static Difficulty = Object.freeze({

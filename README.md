@@ -9,17 +9,25 @@ Visit [the Github.io page](https://knights-of-valiance.github.io/knights-of-vali
 
 ## [Flufftail](https://x.com/blueflufftail)
 
+Charming and playful guy with the primitive love and lust. 
+
 ![Avatar image](characters/fluffy/avatar.jpeg)
 
-Able to use powerful attraction spells, hop atop of enemies to pin them down, and charm others with charismatic love, Flufftail enjoys helping others to his imagination. He is willing to hang out with others to keep him company, and enjoys cooking.
+Using the power of charm, jumping capabilities, playfulness, and charisma, Ty can make his enemies forget about attacking, capture and summon monsters, and attract others into care and affection. However, he can also use these abilities to convince villagers in the Blue Kingdom to join him.
 
-## [Ty](https://x.com/knightsofvalls)
+[View Feednom Profile](https://feednom.com/blueflufftail)
+
+## [Ty](https://x.com/PrismKnightTy)
+
+Versed in telepathic communications, engineering, and literature
 
 ![Avatar image](characters/ty/avatar.jpeg)
 
-As the builder of worlds, Ty uses the power of telepathy at his disposal to command and communicate with his team, stopping forces of evil in its wake. His role is to ensure the order of this world. Capable of using dark and light magic, he can stop the villian of corruption from destroying the very world that was once peaceful.
+Verseed in the power of communication, programming, engineering, literature, and cyber protection, Ty guards the Prisms with his life, writes inscriptions in history, commands his party, and protects those in the Future Era as well as the Medieval Realm. His black and white magic abilities allow him to take on shadow monsters.
+
+[View Feednom Profile](https://feednom.com/PrismKnightTy)
 
 # Other Links
 
-* [Linktr.ee](https://linktr.ee/flufftailbunny)
+* [Linktr.ee](https://linktr.ee/knightsofvaliance)
 * [Github Pages](https://knights-of-valiance.github.io/knights-of-valiance/)
