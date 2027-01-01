@@ -23,7 +23,7 @@ Versed in telepathic communications, engineering, and literature
 
 ![Avatar image](characters/ty/avatar.jpeg)
 
-Verseed in the power of communication, programming, engineering, literature, and cyber protection, Ty guards the Prisms with his life, writes inscriptions in history, commands his party, and protects those in the Future Era as well as the Medieval Realm. His black and white magic abilities allow him to take on shadow monsters.
+Versed in the power of communication, programming, engineering, literature, and cyber protection, Ty guards the Prisms with his life, writes inscriptions in history, commands his party, and protects those in the Future Era as well as the Medieval Realm. His black and white magic abilities allow him to take on shadow monsters.
 
 [View Feednom Profile](https://feednom.com/PrismKnightTy)
 
