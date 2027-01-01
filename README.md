@@ -13,7 +13,7 @@ Charming and playful guy with the primitive love and lust.
 
 ![Avatar image](characters/fluffy/avatar.jpeg)
 
-Using the power of charm, jumping capabilities, playfulness, and charisma, Ty can make his enemies forget about attacking, capture and summon monsters, and attract others into care and affection. However, he can also use these abilities to convince villagers in the Blue Kingdom to join him.
+Using the power of charm, jumping capabilities, playfulness, and charisma, Fluffy can make his enemies forget about attacking, capture and summon monsters, and attract others into care and affection. However, he can also use these abilities to convince villagers in the Blue Kingdom to join him.
 
 [View Feednom Profile](https://feednom.com/blueflufftail)
 

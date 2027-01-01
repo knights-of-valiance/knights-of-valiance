@@ -113,6 +113,16 @@ details > summary
 	font-size: 14pt;
 }
 
+details > small:has(a)
+{
+	margin-bottom: 0.3cm;
+}
+
+details > section
+{
+	margin: 0.3cm 0.1cm;
+}
+
 details > img:nth-child(1 of img)
 {
 	margin-bottom: 0.3cm;
