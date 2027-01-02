@@ -15,8 +15,6 @@ Charming and playful guy with the primitive love and lust.
 
 Using the power of charm, jumping capabilities, playfulness, and charisma, Fluffy can make his enemies forget about attacking, capture and summon monsters, and attract others into care and affection. However, he can also use these abilities to convince villagers in the Blue Kingdom to join him.
 
-[View Feednom Profile](https://feednom.com/blueflufftail)
-
 ## [Ty](https://x.com/PrismKnightTy)
 
 Versed in telepathic communications, engineering, and literature
@@ -24,8 +22,6 @@ Versed in telepathic communications, engineering, and literature
 ![Avatar image](characters/ty/avatar.jpeg)
 
 Versed in the power of communication, programming, engineering, literature, and cyber protection, Ty guards the Prisms with his life, writes inscriptions in history, commands his party, and protects those in the Future Era as well as the Medieval Realm. His black and white magic abilities allow him to take on shadow monsters.
-
-[View Feednom Profile](https://feednom.com/PrismKnightTy)
 
 # Other Links
 

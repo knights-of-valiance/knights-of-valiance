@@ -30,8 +30,6 @@ Content that contains copyrighted or trademarked material is permitted, given th
 * Does not contain any other rule-violating content
 * Provided the license to use the content
 
-By posting an image or video in a reply to a [Feednom post](https://feednom.com/blueflufftail), you grant the right to screenshot the reply, or use the content for any purpose. If you do not wish to have your reply used in the future, then you must avoid replying to any of these Feednom posts.
-
 ## Abusing the Reporting System (See Below)
 
 You may not abuse the reporting system provided in the Google Forms, or misuse the system that is designed to assist with the blacklist.
